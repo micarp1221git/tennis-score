@@ -652,11 +652,8 @@ function point(team){
     if(tb)state.tbp=[state.pt[0],state.pt[1]];
     state.score[gw]++;(state.log||=[]).push(gw);state.pt=[0,0];
     state.gs=1-state.gs;state.serve=state.gs;
-    // エンド: ゲームの合計が奇数になるたびに入れ替える。タイブレークのあとは、はじめた時と反対の側へ
-    if(swapOn()){
-      if(tb){const to=1-state.tbLeft;if(state.leftTeam!==to){state.leftTeam=to;state.chg=true}}
-      else if((state.score[0]+state.score[1])%2===1){state.leftTeam=1-state.leftTeam;state.chg=true}
-    }
+    // エンド: ゲームの合計が奇数になるたびに入れ替える（国際テニス連盟の規則10。タイブレークも1ゲームと数えるので、終わったら今いる側から入れ替える）
+    if(swapOn()&&(state.score[0]+state.score[1])%2===1){state.leftTeam=1-state.leftTeam;state.chg=true}
     const w=setWinner();if(w!=null){state.setEnded=w;state.setEndAt=Date.now()}
   }else if(tb){
     const n=state.pt[0]+state.pt[1],soft=state.cfg.soft;
