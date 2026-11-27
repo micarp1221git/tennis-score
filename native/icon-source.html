@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- テニス得点板のアイコンの元（仮）。めくりカード2枚（40・15）の間にテニスボール。puppeteer で #ic を 1024px で撮る -->
+<style>
+@font-face{font-family:Board;src:url(../fonts/bebas-neue.woff2)}
+body{margin:0}
+#ic{width:1024px;height:1024px;position:relative;overflow:hidden;background:#1f6b46}
+.num{font-family:Board;line-height:1}
+.card{position:absolute;border-radius:48px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff}
+svg.b{position:absolute}
+</style></head><body>
+<div id="ic">
+  <div class="card" style="left:56px;top:230px;width:420px;height:564px"><span class="num" style="font-size:360px;color:#1f6b46;padding-top:30px;letter-spacing:-6px">40</span></div>
+  <div class="card" style="left:548px;top:230px;width:420px;height:564px"><span class="num" style="font-size:360px;color:#1f6b46;padding-top:30px;letter-spacing:-6px">15</span></div>
+  <div style="position:absolute;left:0;right:0;top:507px;height:10px;background:#1f6b46"></div>
+  <svg class="b" viewBox="0 0 100 100" style="left:427px;top:427px;width:170px;height:170px;filter:drop-shadow(0 8px 12px #0005)">
+    <circle cx="50" cy="50" r="44" fill="#d7ec3a" stroke="#1f6b46" stroke-width="5"/>
+    <path d="M14 26 C34 38 34 62 14 74" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+    <path d="M86 26 C66 38 66 62 86 74" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  </svg>
+</div>
+</body></html>
